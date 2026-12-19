@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramadan Working Hours in the UAE: 2 Hours Less for Private Sector</title>
+<meta name="description" content="UAE Ramadan working hours calculator. Private-sector staff work 2 hours fewer per day in Ramadan with no pay cut. Ramadan 2027 expected around 8 February.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-holidays-planner/ramadan-working-hours-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-holidays-planner/ramadan-working-hours-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-holidays-planner/ar-ramadan-working-hours-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many hours do you work in Ramadan in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Private-sector hours are reduced by 2 hours per day, so 6 instead of 8."}},{"@type":"Question","name":"When does Ramadan 2027 start?","acceptedAnswer":{"@type":"Answer","text":"Expected around 8 February 2027, subject to moon sighting."}},{"@type":"Question","name":"Is salary reduced?","acceptedAnswer":{"@type":"Answer","text":"No."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Holidays and Leave Planner</a><a class="lang" href="ar-ramadan-working-hours-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Ramadan Working Hours</h1>
+<p class="lead">See your reduced daily and weekly hours during Ramadan.</p>
+<form id="f" class="card" novalidate>
+  <label for="hours">Normal working hours per day</label>
+  <input id="hours" name="hours" type="number" min="0" step="any" inputmode="decimal" placeholder="8" value="8">
+  <label for="days">Working days per week</label>
+  <input id="days" name="days" type="number" min="0" step="any" inputmode="decimal" placeholder="5" value="5">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Expected dates.</strong> Islamic holidays depend on moon sighting, and the UAE Cabinet or the federal HR authority announces the final dates and any moved holidays. Treat everything here as planning guidance and confirm with the official announcement and your employer.</div>
+<h2>Ramadan working hours</h2><p>Private-sector working hours are reduced by <strong>2 hours a day</strong> during Ramadan, with no reduction in pay. So an 8-hour day becomes 6 hours. Ramadan 2027 is expected to start around 8 February, depending on moon sighting. Government departments announce their own Ramadan hours.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How many hours do you work in Ramadan in the UAE?</summary><p>Private-sector hours are reduced by 2 hours per day, so 6 instead of 8.</p></details>
+<details><summary>When does Ramadan 2027 start?</summary><p>Expected around 8 February 2027, subject to moon sighting.</p></details>
+<details><summary>Is salary reduced?</summary><p>No.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">UAE public holidays 2027</a></li><li><a href="uae-leave-planner-2027.html">Leave planner 2027</a></li><li><a href="working-days-calculator-uae.html">Working days calculator</a></li><li><a href="ramadan-working-hours-uae.html">Ramadan working hours</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Holidays and Leave Planner · <a href="privacy.html">Privacy</a> · Dates are expected, not official.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var h=parseFloat(f.hours.value),d=parseFloat(f.days.value);
+if(!(h>2)||h>24||!(d>0)||d>7)return fail("Please enter valid daily hours and working days.");
+var r=h-2;
+show('<div>Working hours per day in Ramadan</div><div class="big">'+r+'</div><table><tr><td>Normal weekly hours</td><td>'+(h*d)+'</td></tr><tr><td>Ramadan weekly hours</td><td>'+(r*d)+'</td></tr></table><p>Pay stays the same.</p>');
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Working Days Calculator: Between Two Dates</title>
+<meta name="description" content="Free UAE working days calculator. Count working days between two dates with a Saturday-Sunday or Friday-Saturday weekend and public holidays.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-holidays-planner/working-days-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-holidays-planner/working-days-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-holidays-planner/ar-working-days-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the UAE weekend Saturday and Sunday?","acceptedAnswer":{"@type":"Answer","text":"Federal government and many private companies use Saturday and Sunday. Some employers use Friday and Saturday or other patterns."}},{"@type":"Question","name":"Do public holidays count as working days?","acceptedAnswer":{"@type":"Answer","text":"No. Enter them to deduct them."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Holidays and Leave Planner</a><a class="lang" href="ar-working-days-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Working Days Calculator</h1>
+<p class="lead">Count the working days between two dates.</p>
+<form id="f" class="card" novalidate>
+  <label for="start">Start date</label>
+  <input id="start" name="start" type="date">
+  <label for="end">End date (included)</label>
+  <input id="end" name="end" type="date">
+  <label for="wk">Weekend</label>
+  <select id="wk" name="wk"><option value="satsun">Saturday and Sunday</option><option value="frisat">Friday and Saturday</option></select>
+  <label for="hol">Public holidays in the period (weekdays)</label>
+  <input id="hol" name="hol" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Expected dates.</strong> Islamic holidays depend on moon sighting, and the UAE Cabinet or the federal HR authority announces the final dates and any moved holidays. Treat everything here as planning guidance and confirm with the official announcement and your employer.</div>
+<h2>Counting working days</h2><p>The calculator counts every day from the start date to the end date, removes your weekend days, then subtracts the public holidays you enter that fall on working days. It is useful for notice periods, leave and project deadlines. For leave pay, calendar days apply to annual leave, so check your contract.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is the UAE weekend Saturday and Sunday?</summary><p>Federal government and many private companies use Saturday and Sunday. Some employers use Friday and Saturday or other patterns.</p></details>
+<details><summary>Do public holidays count as working days?</summary><p>No. Enter them to deduct them.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">UAE public holidays 2027</a></li><li><a href="uae-leave-planner-2027.html">Leave planner 2027</a></li><li><a href="working-days-calculator-uae.html">Working days calculator</a></li><li><a href="ramadan-working-hours-uae.html">Ramadan working hours</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Holidays and Leave Planner · <a href="privacy.html">Privacy</a> · Dates are expected, not official.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var a=f.start.value,b=f.end.value,hol=parseInt(f.hol.value,10)||0,wk=f.wk.value;
+if(!a||!b)return fail("Please choose a start and end date.");
+var s=new Date(a+"T00:00:00Z"),e=new Date(b+"T00:00:00Z");
+if(e<s)return fail("The end date is before the start date.");
+var tot=0,work=0;for(var d=new Date(s);d<=e;d=new Date(d.getTime()+86400000)){tot++;var g=d.getUTCDay();var we=wk==="satsun"?(g===0||g===6):(g===5||g===6);if(!we)work++;}
+work=Math.max(work-hol,0);
+show('<div>Working days</div><div class="big">'+work+'</div><table><tr><td>Calendar days</td><td>'+tot+'</td></tr><tr><td>Public holidays deducted</td><td>'+hol+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
